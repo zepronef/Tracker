@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr" data-color-scheme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tracker professionnel pour les sessions de farm WorldShards. Analysez vos performances, comparez vos résultats et prédisez vos gains futurs.">
+    <meta name="keywords" content="WorldShards, farm tracker, gaming, tokens, statistics, analysis">
+    <meta name="author" content="WorldShards Community">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="WorldShards Farm Tracker">
+    <meta property="og:description" content="Tracker professionnel pour vos sessions de farm WorldShards">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://zepronef.github.io/Worldshards-tracker-pro/">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2300d4aa'/%3E%3Ctext x='50' y='60' text-anchor='middle' font-family='Arial' font-size='40' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
+    <title>WorldShards Farm Tracker - Analysez vos performances</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <h1 class="app-title" data-i18n="title">WorldShards Farm Tracker</h1>
+                        <p class="app-subtitle" data-i18n="subtitle">Tracker professionnel pour vos sessions de farm</p>
+                    </div>
+                    <div class="header-controls">
+                        <button class="language-toggle btn btn--sm" aria-label="Changer de langue">
+                            <span class="flag-icon">🇫🇷</span>
+                            <span class="lang-text">FR</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Creator Code Banner -->
+        <section class="creator-banner">
+            <div class="container">
+                <div class="banner-content">
+                    <p class="banner-text" data-i18n="creatorCode">🌟 Soutenez le développement ! Utilisez le code créateur NAVRIIX 🌟</p>
+                    <button class="btn btn--primary creator-btn" data-i18n="useCode">Utiliser le code</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="container">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" data-tab="home" data-i18n="home">Accueil</button>
+                    <button class="nav-tab" data-tab="comparison" data-i18n="comparison">Comparaison</button>
+                    <button class="nav-tab" data-tab="prediction" data-i18n="prediction">Prédiction</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Home Tab -->
+                <section id="home-tab" class="tab-content active">
+                    <!-- Session Form -->
+                    <div class="form-section">
+                        <h2>Nouvelle Session</h2>
+                        <form id="session-form" class="session-form" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="player-name" data-i18n="playerName">Nom du joueur</label>
+                                    <input type="text" id="player-name" class="form-control" 
+                                           placeholder="Saisissez votre nom..." 
+                                           autocomplete="off" 
+                                           maxlength="50" 
+                                           required>
+                                    <div class="player-suggestions"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="map-size" data-i18n="mapSize">Taille de la map</label>
+                                    <select id="map-size" class="form-control" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="Petite">Petite</option>
+                                        <option value="Moyenne">Moyenne</option>
+                                        <option value="Grande">Grande</option>
+                                        <option value="Très Grande">Très Grande</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="luck" data-i18n="luck">Luck</label>
+                                    <input type="number" id="luck" class="form-control" 
+                                           placeholder="0" 
+                                           min="0" 
+                                           step="1" 
+                                           required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="charges" data-i18n="charges">Charges utilisées</label>
+                                    <input type="number" id="charges" class="form-control" 
+                                           placeholder="0" 
+                                           min="1" 
+                                           step="1" 
+                                           required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tokens" data-i18n="tokens">Tokens obtenus</label>
+                                    <input type="number" id="tokens" class="form-control" 
+                                           placeholder="0" 
+                                           min="0" 
+                                           step="1" 
+                                           required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--lg" data-i18n="addSession">
+                                Ajouter Session
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="stats-section">
+                        <h2 data-i18n="statistics">Statistiques</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Sessions Totales</h3>
+                                <div class="stat-value" id="total-sessions">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Tokens Totaux</h3>
+                                <div class="stat-value" id="total-tokens">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Moyenne/Session</h3>
+                                <div class="stat-value" id="avg-tokens">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Ratio Tokens/Charge</h3>
+                                <div class="stat-value" id="tokens-per-charge">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Session History -->
+                    <div class="history-section">
+                        <div class="section-header">
+                            <h2>Historique des Sessions</h2>
+                            <div class="history-controls">
+                                <input type="text" id="player-filter" class="form-control" 
+                                       placeholder="Filtrer par joueur..." 
+                                       autocomplete="off">
+                                <button class="btn btn--secondary" id="export-csv" data-i18n="exportCSV">
+                                    Exporter CSV
+                                </button>
+                            </div>
+                        </div>
+                        <div class="sessions-list" id="sessions-list">
+                            <!-- Sessions will be inserted here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Comparison Tab -->
+                <section id="comparison-tab" class="tab-content">
+                    <h2>Analyse Comparative</h2>
+                    <div class="comparison-controls">
+                        <div class="form-group">
+                            <label class="form-label">Filtrer par joueur</label>
+                            <input type="text" id="comparison-player-filter" class="form-control" 
+                                   placeholder="Tous les joueurs..." 
+                                   autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Type de comparaison</label>
+                            <select id="comparison-type" class="form-control">
+                                <option value="mapSize">Par taille de map</option>
+                                <option value="charges">Par tranches de charges</option>
+                                <option value="luck">Par tranches de luck</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <canvas id="comparison-chart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Prediction Tab -->
+                <section id="prediction-tab" class="tab-content">
+                    <h2>Prédictions et Tendances</h2>
+                    <div class="prediction-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Taille de map</label>
+                                <select id="predict-map-size" class="form-control">
+                                    <option value="Petite">Petite</option>
+                                    <option value="Moyenne">Moyenne</option>
+                                    <option value="Grande">Grande</option>
+                                    <option value="Très Grande">Très Grande</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Luck estimée</label>
+                                <input type="number" id="predict-luck" class="form-control" 
+                                       value="50" min="0" step="1">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Charges prévues</label>
+                                <input type="number" id="predict-charges" class="form-control" 
+                                       value="10" min="1" step="1">
+                            </div>
+                        </div>
+                        <button class="btn btn--primary" id="calculate-prediction">
+                            Calculer Prédiction
+                        </button>
+                    </div>
+                    <div class="prediction-results">
+                        <div class="prediction-card">
+                            <h3>Tokens Prédits</h3>
+                            <div class="prediction-value" id="predicted-tokens">-</div>
+                            <div class="prediction-range" id="prediction-range">-</div>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="prediction-chart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Notifications -->
+        <div id="notification-container" class="notification-container"></div>
+
+        <!-- Data Management -->
+        <div class="data-info">
+            <div class="container">
+                <p><small>📊 Données stockées temporairement (7 jours) | 🔒 Aucune donnée personnelle collectée</small></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
